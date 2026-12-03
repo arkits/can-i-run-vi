@@ -12,7 +12,9 @@ Live: https://viport.kindaworks.net
 - Each build's average fps is measured by PortWatch testers on an RTX 4070 + Ryzen 7 7700X
   (1440p render, 4K output, no frame generation).
 - Your fps is scaled with the Lab's own model: `fps × (GPU/4070)^0.85 × (CPU/7700X)^0.35`.
-  1440p and 1080p output are a rough extension.
+  1440p and 1080p output are a rough extension (GPU side ×1.35 and ×1.7).
+- Estimates are capped at 2× the measured lab fps, since nobody has measured anything faster
+  than the reference PC. The page shows the measured number beside every estimate.
 - Admitted at 30+ fps, on probation at 20–30, denied below 20, or when VRAM/RAM falls well short.
 
 ## Develop

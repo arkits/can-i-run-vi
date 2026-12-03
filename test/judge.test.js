@@ -45,3 +45,14 @@ test('Linux-only builds never seat a Windows guest', () => {
   const r = judge(rig('RX 7900 XTX', 'Ryzen 7 7800X3D', 32), community, hw);
   assert.ok(r.results.filter((b) => b.id === 'victory-xmem').every((b) => b.tier === 'out'));
 });
+
+test('estimates never exceed 2x the lab measurement', () => {
+  const fps = predictFps(14, findGpu(hw, 'RTX 5090'), findCpu(hw, 'Ryzen 7 9800X3D'), '1440p', hw);
+  assert.equal(fps, 28);
+});
+test('a 5090 at 1440p output with RT on is flagged as capped, not promised 50 fps', () => {
+  const r = judge({ ...rig('RTX 5090', 'Ryzen 7 9800X3D', 64, '1440p'), rt: true }, community, hw);
+  const fox = r.results.find((b) => b.id === 'foxhound');
+  assert.ok(fox.capped);
+  assert.ok(fox.fps <= fox.refFps * 2);
+});

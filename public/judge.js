@@ -4,12 +4,17 @@
 // PC (RTX 4070 + Ryzen 7 7700X, 1440p rendered, 4K output) scales with
 //   (gpuIndex / 100) ^ 0.85  ×  (cpuIndex / 100) ^ 0.35
 // The lower output resolutions are our own rough extension, applied to the graphics side only.
+// Fewer pixels never pay off one-for-one, so their factors are deliberately modest.
+// Nothing is measured above the reference PC, so an estimate is capped at MAX_SCALE × the lab fps:
+// a bigger card can't be shown scaling where no tester has seen it scale.
 
 export const RESOLUTIONS = {
   '4k': { label: '4K output', sub: 'Lab standard: 1440p render, upscaled', gpu: 1, vram: 1 },
-  '1440p': { label: '1440p output', sub: '≈960p render, upscaled', gpu: 1.7, vram: 0.88 },
-  '1080p': { label: '1080p output', sub: '≈720p render, upscaled', gpu: 2.6, vram: 0.78 },
+  '1440p': { label: '1440p output', sub: '≈960p render, upscaled', gpu: 1.35, vram: 0.88 },
+  '1080p': { label: '1080p output', sub: '≈720p render, upscaled', gpu: 1.7, vram: 0.78 },
 };
+
+export const MAX_SCALE = 2; // estimates never exceed 2× what the Lab measured
 
 export const FPS_IN = 30; // smooth enough: door opens
 export const FPS_SQUEEZE = 20; // he'll let you in, but he's watching you
@@ -133,11 +138,16 @@ function compat(entry, id, vendor, os) {
   return { ok: true, vendorTested, notes };
 }
 
-export function predictFps(refFps, gpu, cpu, res, hw) {
+// Raw multiplier over the lab fps, before the cap.
+export function scaleFor(gpu, cpu, res, hw) {
   const r = RESOLUTIONS[res] || RESOLUTIONS['4k'];
   const g = Math.max(1, gpu.index * r.gpu) / 100;
   const c = Math.max(1, cpu.index) / 100;
-  return refFps * g ** hw.gpuExponent * c ** hw.cpuExponent;
+  return g ** hw.gpuExponent * c ** hw.cpuExponent;
+}
+
+export function predictFps(refFps, gpu, cpu, res, hw) {
+  return refFps * Math.min(MAX_SCALE, scaleFor(gpu, cpu, res, hw));
 }
 
 const tierRank = { in: 2, squeeze: 1, out: 0 };
@@ -148,6 +158,7 @@ export function judgeBuild(id, entry, rig, hw) {
   const c = compat(m, id, rig.gpu.vendor, rig.os);
   const res = RESOLUTIONS[rig.res] || RESOLUTIONS['4k'];
   const fps = predictFps(m.fps, rig.gpu, rig.cpu, rig.res, hw);
+  const capped = scaleFor(rig.gpu, rig.cpu, rig.res, hw) > MAX_SCALE;
   const needVram = m.gta?.vramGb ? m.gta.vramGb * res.vram : null;
   const needRam = m.gta?.ramGb || null;
   const vramShort = needVram ? needVram - rig.vram : 0;
@@ -161,7 +172,7 @@ export function judgeBuild(id, entry, rig, hw) {
   if (!c.ok) { tier = 'out'; problems.unshift(c.why); }
   const testers = m.testers || 0;
   return {
-    id, name: entry.name, repo: entry.repo, fps, refFps: m.fps, needVram, needRam, tier,
+    id, name: entry.name, repo: entry.repo, fps, refFps: m.fps, capped, needVram, needRam, tier,
     problems, notes: c.ok ? c.notes : [], compatible: c.ok, vendorTested: c.ok && c.vendorTested,
     verified: testers >= MIN_TESTERS, testers, flagged: Boolean(m.burst ?? entry.burst),
     score: m.lab?.score ?? null, render: m.render ?? m.gta?.render ?? null, crashesPerHour: m.crashesPerHour ?? null,

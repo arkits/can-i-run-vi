@@ -1,4 +1,4 @@
-import { RESOLUTIONS, FPS_IN, FPS_SQUEEZE, LINUX_ONLY, parseSpecs, judge, findGpu, findCpu } from './judge.js';
+import { RESOLUTIONS, MAX_SCALE, FPS_IN, FPS_SQUEEZE, LINUX_ONLY, parseSpecs, judge, findGpu, findCpu } from './judge.js';
 
 const $ = (s) => document.querySelector(s);
 const el = {
@@ -177,6 +177,8 @@ function show(tier, line, result, rig) {
   const facts = [];
   facts.push([`${rig.gpu.name} · ${rig.cpuGuessed ? '~mid CPU' : rig.cpu.name}`, '']);
   facts.push([`${RESOLUTIONS[rig.res].label}${rig.rt ? ' · RT on' : ''}`, '']);
+  facts.push([`measured ${best.refFps.toFixed(1)} fps on RTX 4070 · no frame gen`, '']);
+  if (best.capped) facts.push([`capped at ${MAX_SCALE}× measured: nothing tested faster`, 'warn']);
   if (best.needVram) facts.push([`${rig.vram} GB VRAM · needs ~${Math.round(best.needVram)}`, rig.vram >= best.needVram ? 'good' : best.needVram - rig.vram > 2 ? 'bad' : 'warn']);
   if (best.needRam) facts.push([`${rig.ram} GB RAM · needs ~${best.needRam}`, rig.ram >= best.needRam ? 'good' : best.needRam - rig.ram > 4 ? 'bad' : 'warn']);
   if (best.verified) facts.push([`${best.testers} testers`, 'good']); else facts.push([`only ${best.testers} testers`, 'warn']);
@@ -201,7 +203,7 @@ function renderLineup(result, rig) {
     }, i, null)).join('');
     return;
   }
-  el.lineupSub.textContent = `Your estimated average fps on each playable build at ${RESOLUTIONS[rig.res].label}${rig.rt ? ' with ray tracing' : ''}. Marks at 20 and 30 fps.`;
+  el.lineupSub.textContent = `Your estimated average fps on each playable build at ${RESOLUTIONS[rig.res].label}${rig.rt ? ' with ray tracing' : ''}. Scaled from the Lab's RTX 4070 measurement, never past ${MAX_SCALE}× it, no frame gen. Marks at 20 and 30 fps.`;
   const rows = [...result.results].sort((a, b) => (b.compatible - a.compatible) || (b.fps - a.fps));
   el.builds.innerHTML = rows.length ? rows.map((b, i) => row(b, i, rig, result.best?.id === b.id)).join('')
     : '<li class="empty">No playable builds in that mode yet. Try ray tracing off.</li>';
@@ -224,7 +226,7 @@ function row(b, i, rig, mine = false) {
     <div class="b-name"><a href="${esc(repoUrl(b.repo))}" target="_blank" rel="noopener">${esc(b.name)}</a>
       <div class="b-tags">${tags.map(([t, c]) => `<span class="tag ${c}">${esc(t)}</span>`).join('')}</div></div>
     <div class="b-bar"><div class="bar"><span style="width:${pct}%"></span><i style="left:33.33%"></i><i style="left:50%"></i></div>
-      <div class="bar-cap">${need(rig?.vram, b.needVram, 2, 'VRAM')}${need(rig?.ram, b.needRam, 4, 'RAM')}<span>${rig ? `lab ref ${b.refFps.toFixed(1)}` : 'ref PC'}</span></div></div>
+      <div class="bar-cap">${need(rig?.vram, b.needVram, 2, 'VRAM')}${need(rig?.ram, b.needRam, 4, 'RAM')}<span>${rig ? `lab ref ${b.refFps.toFixed(1)}${b.capped ? ' · capped' : ''}` : 'ref PC'}</span></div></div>
     <div class="b-fps">${b.fps.toFixed(1)}<small>fps</small></div>
   </li>`;
 }
