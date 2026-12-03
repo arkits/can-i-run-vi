@@ -1,0 +1,1243 @@
+{
+ "source": "https://portwatch-vi.xyz/assets/js/lab-hardware.js",
+ "fetched": "2026-12-03T06:21:18.184Z",
+ "reference": "RTX 4070 / Ryzen 7 7700X",
+ "gpuExponent": 0.85,
+ "cpuExponent": 0.35,
+ "gpus": [
+  {
+   "name": "RTX 5090",
+   "vendor": "NVIDIA",
+   "vram": 32,
+   "index": 260
+  },
+  {
+   "name": "RTX 4090",
+   "vendor": "NVIDIA",
+   "vram": 24,
+   "index": 205
+  },
+  {
+   "name": "RTX 5080",
+   "vendor": "NVIDIA",
+   "vram": 16,
+   "index": 165
+  },
+  {
+   "name": "RTX 4080 Super",
+   "vendor": "NVIDIA",
+   "vram": 16,
+   "index": 155
+  },
+  {
+   "name": "RTX 4080",
+   "vendor": "NVIDIA",
+   "vram": 16,
+   "index": 150
+  },
+  {
+   "name": "RTX 5070 Ti",
+   "vendor": "NVIDIA",
+   "vram": 16,
+   "index": 145
+  },
+  {
+   "name": "RTX 4070 Ti Super",
+   "vendor": "NVIDIA",
+   "vram": 16,
+   "index": 135
+  },
+  {
+   "name": "RTX 4070 Ti",
+   "vendor": "NVIDIA",
+   "vram": 12,
+   "index": 122
+  },
+  {
+   "name": "RTX 5070",
+   "vendor": "NVIDIA",
+   "vram": 12,
+   "index": 117
+  },
+  {
+   "name": "RTX 4070 Super",
+   "vendor": "NVIDIA",
+   "vram": 12,
+   "index": 115
+  },
+  {
+   "name": "RTX 3090 Ti",
+   "vendor": "NVIDIA",
+   "vram": 24,
+   "index": 118
+  },
+  {
+   "name": "RTX 3090",
+   "vendor": "NVIDIA",
+   "vram": 24,
+   "index": 105
+  },
+  {
+   "name": "RTX 3080 Ti",
+   "vendor": "NVIDIA",
+   "vram": 12,
+   "index": 103
+  },
+  {
+   "name": "RTX 4070",
+   "vendor": "NVIDIA",
+   "vram": 12,
+   "index": 100
+  },
+  {
+   "name": "RTX 3080 12GB",
+   "vendor": "NVIDIA",
+   "vram": 12,
+   "index": 98
+  },
+  {
+   "name": "RTX 3080",
+   "vendor": "NVIDIA",
+   "vram": 10,
+   "index": 93
+  },
+  {
+   "name": "RTX 5060 Ti 16GB",
+   "vendor": "NVIDIA",
+   "vram": 16,
+   "index": 82
+  },
+  {
+   "name": "RTX 5060 Ti 8GB",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 80
+  },
+  {
+   "name": "RTX 3070 Ti",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 78
+  },
+  {
+   "name": "RTX 3070",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 73
+  },
+  {
+   "name": "RTX 4060 Ti 16GB",
+   "vendor": "NVIDIA",
+   "vram": 16,
+   "index": 72
+  },
+  {
+   "name": "RTX 4060 Ti 8GB",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 71
+  },
+  {
+   "name": "RTX 2080 Ti",
+   "vendor": "NVIDIA",
+   "vram": 11,
+   "index": 70
+  },
+  {
+   "name": "RTX 5060",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 70
+  },
+  {
+   "name": "RTX 3060 Ti",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 65
+  },
+  {
+   "name": "RTX 2080 Super",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 60
+  },
+  {
+   "name": "RTX 4060",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 58
+  },
+  {
+   "name": "RTX 2080",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 56
+  },
+  {
+   "name": "RTX 2070 Super",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 52
+  },
+  {
+   "name": "RTX 3060 12GB",
+   "vendor": "NVIDIA",
+   "vram": 12,
+   "index": 48
+  },
+  {
+   "name": "RTX 3060 8GB",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 44
+  },
+  {
+   "name": "RTX 2070",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 46
+  },
+  {
+   "name": "GTX 1080 Ti",
+   "vendor": "NVIDIA",
+   "vram": 11,
+   "index": 45
+  },
+  {
+   "name": "RTX 2060 Super",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 43
+  },
+  {
+   "name": "RTX 2060",
+   "vendor": "NVIDIA",
+   "vram": 6,
+   "index": 37
+  },
+  {
+   "name": "GTX 1080",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 36
+  },
+  {
+   "name": "RTX 3050",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 32
+  },
+  {
+   "name": "GTX 1660 Super",
+   "vendor": "NVIDIA",
+   "vram": 6,
+   "index": 30
+  },
+  {
+   "name": "GTX 1660 Ti",
+   "vendor": "NVIDIA",
+   "vram": 6,
+   "index": 30
+  },
+  {
+   "name": "GTX 1070",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 29
+  },
+  {
+   "name": "GTX 1660",
+   "vendor": "NVIDIA",
+   "vram": 6,
+   "index": 27
+  },
+  {
+   "name": "GTX 1060 6GB",
+   "vendor": "NVIDIA",
+   "vram": 6,
+   "index": 21
+  },
+  {
+   "name": "GTX 1650",
+   "vendor": "NVIDIA",
+   "vram": 4,
+   "index": 17
+  },
+  {
+   "name": "GTX 750 Ti",
+   "vendor": "NVIDIA",
+   "vram": 2,
+   "index": 8
+  },
+  {
+   "name": "GT 1030",
+   "vendor": "NVIDIA",
+   "vram": 2,
+   "index": 6
+  },
+  {
+   "name": "GTX 1060 3GB",
+   "vendor": "NVIDIA",
+   "vram": 3,
+   "index": 19
+  },
+  {
+   "name": "GTX 1050 Ti",
+   "vendor": "NVIDIA",
+   "vram": 4,
+   "index": 14
+  },
+  {
+   "name": "GTX 1050",
+   "vendor": "NVIDIA",
+   "vram": 2,
+   "index": 12
+  },
+  {
+   "name": "GT 710",
+   "vendor": "NVIDIA",
+   "vram": 2,
+   "index": 2
+  },
+  {
+   "name": "RTX PRO 6000",
+   "vendor": "NVIDIA",
+   "vram": 96,
+   "index": 270
+  },
+  {
+   "name": "Quadro RTX 4000",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 45
+  },
+  {
+   "name": "RTX PRO 4500 Blackwell",
+   "vendor": "NVIDIA",
+   "vram": 32,
+   "index": 140
+  },
+  {
+   "name": "RTX 5090 Laptop",
+   "vendor": "NVIDIA",
+   "vram": 24,
+   "index": 118
+  },
+  {
+   "name": "RTX 4090 Laptop",
+   "vendor": "NVIDIA",
+   "vram": 16,
+   "index": 105
+  },
+  {
+   "name": "RTX 5080 Laptop",
+   "vendor": "NVIDIA",
+   "vram": 16,
+   "index": 103
+  },
+  {
+   "name": "RTX 4080 Laptop",
+   "vendor": "NVIDIA",
+   "vram": 12,
+   "index": 90
+  },
+  {
+   "name": "RTX 5070 Ti Laptop",
+   "vendor": "NVIDIA",
+   "vram": 12,
+   "index": 88
+  },
+  {
+   "name": "RTX 3080 Ti Laptop",
+   "vendor": "NVIDIA",
+   "vram": 16,
+   "index": 70
+  },
+  {
+   "name": "RTX 5070 Laptop",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 68
+  },
+  {
+   "name": "RTX 3080 Laptop 16GB",
+   "vendor": "NVIDIA",
+   "vram": 16,
+   "index": 64
+  },
+  {
+   "name": "RTX 3080 Laptop 8GB",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 62
+  },
+  {
+   "name": "RTX 4070 Laptop",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 62
+  },
+  {
+   "name": "RTX 5060 Laptop",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 58
+  },
+  {
+   "name": "RTX 3070 Ti Laptop",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 58
+  },
+  {
+   "name": "RTX 3070 Laptop",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 54
+  },
+  {
+   "name": "RTX 4060 Laptop",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 52
+  },
+  {
+   "name": "RTX 5050 Laptop",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 46
+  },
+  {
+   "name": "RTX 2000 Ada Laptop",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 44
+  },
+  {
+   "name": "RTX 3060 Laptop",
+   "vendor": "NVIDIA",
+   "vram": 6,
+   "index": 42
+  },
+  {
+   "name": "RTX 4050 Laptop",
+   "vendor": "NVIDIA",
+   "vram": 6,
+   "index": 41
+  },
+  {
+   "name": "RTX 3050 Laptop",
+   "vendor": "NVIDIA",
+   "vram": 4,
+   "index": 25
+  },
+  {
+   "name": "RTX 2050 Laptop",
+   "vendor": "NVIDIA",
+   "vram": 4,
+   "index": 18
+  },
+  {
+   "name": "RTX 2070 Laptop",
+   "vendor": "NVIDIA",
+   "vram": 8,
+   "index": 38
+  },
+  {
+   "name": "GTX 960M",
+   "vendor": "NVIDIA",
+   "vram": 2,
+   "index": 9
+  },
+  {
+   "name": "RX 7900 XTX",
+   "vendor": "AMD",
+   "vram": 24,
+   "index": 155
+  },
+  {
+   "name": "RX 9070 XT",
+   "vendor": "AMD",
+   "vram": 16,
+   "index": 140
+  },
+  {
+   "name": "RX 7900 XT",
+   "vendor": "AMD",
+   "vram": 20,
+   "index": 132
+  },
+  {
+   "name": "RX 9070",
+   "vendor": "AMD",
+   "vram": 16,
+   "index": 125
+  },
+  {
+   "name": "RX 7900 GRE",
+   "vendor": "AMD",
+   "vram": 16,
+   "index": 112
+  },
+  {
+   "name": "RX 6950 XT",
+   "vendor": "AMD",
+   "vram": 16,
+   "index": 110
+  },
+  {
+   "name": "RX 7800 XT",
+   "vendor": "AMD",
+   "vram": 16,
+   "index": 103
+  },
+  {
+   "name": "RX 6900 XT",
+   "vendor": "AMD",
+   "vram": 16,
+   "index": 102
+  },
+  {
+   "name": "RX 6800 XT",
+   "vendor": "AMD",
+   "vram": 16,
+   "index": 96
+  },
+  {
+   "name": "RX 7700 XT",
+   "vendor": "AMD",
+   "vram": 12,
+   "index": 88
+  },
+  {
+   "name": "RX 6800",
+   "vendor": "AMD",
+   "vram": 16,
+   "index": 83
+  },
+  {
+   "name": "RX 9060 XT 16GB",
+   "vendor": "AMD",
+   "vram": 16,
+   "index": 80
+  },
+  {
+   "name": "RX 9060 XT 8GB",
+   "vendor": "AMD",
+   "vram": 8,
+   "index": 77
+  },
+  {
+   "name": "RX 6750 XT",
+   "vendor": "AMD",
+   "vram": 12,
+   "index": 70
+  },
+  {
+   "name": "RX 6700 XT",
+   "vendor": "AMD",
+   "vram": 12,
+   "index": 66
+  },
+  {
+   "name": "RX 7600 XT",
+   "vendor": "AMD",
+   "vram": 16,
+   "index": 60
+  },
+  {
+   "name": "RX 6700",
+   "vendor": "AMD",
+   "vram": 10,
+   "index": 60
+  },
+  {
+   "name": "RX 7600",
+   "vendor": "AMD",
+   "vram": 8,
+   "index": 57
+  },
+  {
+   "name": "RX 6650 XT",
+   "vendor": "AMD",
+   "vram": 8,
+   "index": 56
+  },
+  {
+   "name": "RX 6600 XT",
+   "vendor": "AMD",
+   "vram": 8,
+   "index": 53
+  },
+  {
+   "name": "RX 5700 XT",
+   "vendor": "AMD",
+   "vram": 8,
+   "index": 50
+  },
+  {
+   "name": "RX 6600",
+   "vendor": "AMD",
+   "vram": 8,
+   "index": 46
+  },
+  {
+   "name": "RX 5700",
+   "vendor": "AMD",
+   "vram": 8,
+   "index": 45
+  },
+  {
+   "name": "RX 5600 XT",
+   "vendor": "AMD",
+   "vram": 6,
+   "index": 40
+  },
+  {
+   "name": "RX 6500 XT",
+   "vendor": "AMD",
+   "vram": 4,
+   "index": 22
+  },
+  {
+   "name": "RX 580",
+   "vendor": "AMD",
+   "vram": 8,
+   "index": 20
+  },
+  {
+   "name": "RX 9070 GRE",
+   "vendor": "AMD",
+   "vram": 12,
+   "index": 112
+  },
+  {
+   "name": "Radeon AI PRO R9700",
+   "vendor": "AMD",
+   "vram": 32,
+   "index": 135
+  },
+  {
+   "name": "RX 6500",
+   "vendor": "AMD",
+   "vram": 4,
+   "index": 18
+  },
+  {
+   "name": "Radeon 8060S",
+   "vendor": "AMD",
+   "vram": 32,
+   "index": 58
+  },
+  {
+   "name": "Arc B580",
+   "vendor": "Intel",
+   "vram": 12,
+   "index": 62
+  },
+  {
+   "name": "Arc B570",
+   "vendor": "Intel",
+   "vram": 10,
+   "index": 53
+  },
+  {
+   "name": "Arc A770",
+   "vendor": "Intel",
+   "vram": 16,
+   "index": 52
+  },
+  {
+   "name": "Arc A750",
+   "vendor": "Intel",
+   "vram": 8,
+   "index": 47
+  },
+  {
+   "name": "Arc A580",
+   "vendor": "Intel",
+   "vram": 8,
+   "index": 41
+  },
+  {
+   "name": "Arc A380",
+   "vendor": "Intel",
+   "vram": 6,
+   "index": 18
+  }
+ ],
+ "cpus": [
+  {
+   "name": "Ryzen 7 9800X3D",
+   "index": 135
+  },
+  {
+   "name": "Ryzen 9 9950X3D",
+   "index": 135
+  },
+  {
+   "name": "Ryzen 9 7950X3D",
+   "index": 128
+  },
+  {
+   "name": "Ryzen 7 7800X3D",
+   "index": 125
+  },
+  {
+   "name": "Ryzen 9 9950X",
+   "index": 115
+  },
+  {
+   "name": "Ryzen 9 9900X",
+   "index": 110
+  },
+  {
+   "name": "Ryzen 9 7950X",
+   "index": 110
+  },
+  {
+   "name": "Ryzen 7 9700X",
+   "index": 105
+  },
+  {
+   "name": "Ryzen 9 7900X",
+   "index": 105
+  },
+  {
+   "name": "Ryzen 5 9600X",
+   "index": 98
+  },
+  {
+   "name": "Ryzen 7 7700X",
+   "index": 100
+  },
+  {
+   "name": "Ryzen 7 7700",
+   "index": 97
+  },
+  {
+   "name": "Ryzen 7 5800X3D",
+   "index": 98
+  },
+  {
+   "name": "Ryzen 5 7600X",
+   "index": 93
+  },
+  {
+   "name": "Ryzen 5 7600",
+   "index": 90
+  },
+  {
+   "name": "Ryzen 9 5950X",
+   "index": 85
+  },
+  {
+   "name": "Ryzen 9 5900X",
+   "index": 84
+  },
+  {
+   "name": "Ryzen 7 5800X",
+   "index": 80
+  },
+  {
+   "name": "Ryzen 7 5700X",
+   "index": 77
+  },
+  {
+   "name": "Ryzen 5 5600X",
+   "index": 74
+  },
+  {
+   "name": "Ryzen 5 5600",
+   "index": 72
+  },
+  {
+   "name": "Ryzen 5 5500",
+   "index": 62
+  },
+  {
+   "name": "Ryzen 7 3700X",
+   "index": 62
+  },
+  {
+   "name": "Ryzen 5 3600",
+   "index": 58
+  },
+  {
+   "name": "Ryzen 5 2600",
+   "index": 45
+  },
+  {
+   "name": "Ryzen 7 9850X3D",
+   "index": 138
+  },
+  {
+   "name": "Ryzen 5 7600X3D",
+   "index": 118
+  },
+  {
+   "name": "Ryzen 7 5700X3D",
+   "index": 92
+  },
+  {
+   "name": "Ryzen 5 7500F",
+   "index": 88
+  },
+  {
+   "name": "Ryzen 7 8700F",
+   "index": 86
+  },
+  {
+   "name": "Ryzen 9 5900XT",
+   "index": 85
+  },
+  {
+   "name": "Ryzen 7 5800XT",
+   "index": 82
+  },
+  {
+   "name": "Ryzen 5 8400F",
+   "index": 80
+  },
+  {
+   "name": "Ryzen 7 5700",
+   "index": 70
+  },
+  {
+   "name": "Ryzen 7 5700G",
+   "index": 68
+  },
+  {
+   "name": "Ryzen 9 3950X",
+   "index": 66
+  },
+  {
+   "name": "Ryzen 9 3900X",
+   "index": 64
+  },
+  {
+   "name": "Ryzen 7 3800X",
+   "index": 64
+  },
+  {
+   "name": "Ryzen 5 4600G",
+   "index": 56
+  },
+  {
+   "name": "Ryzen 5 4500",
+   "index": 55
+  },
+  {
+   "name": "Ryzen 5 1600",
+   "index": 38
+  },
+  {
+   "name": "Threadripper Pro 9995WX",
+   "index": 100
+  },
+  {
+   "name": "Ryzen AI Max+ 395",
+   "index": 92
+  },
+  {
+   "name": "Ryzen 7 260",
+   "index": 80
+  },
+  {
+   "name": "Ryzen 9 5900HX",
+   "index": 70
+  },
+  {
+   "name": "Ryzen 7 6800H",
+   "index": 70
+  },
+  {
+   "name": "Ryzen 7 7435HS",
+   "index": 65
+  },
+  {
+   "name": "Ryzen 5 7235H",
+   "index": 58
+  },
+  {
+   "name": "Core i9-14900K",
+   "index": 112
+  },
+  {
+   "name": "Core i9-13900K",
+   "index": 110
+  },
+  {
+   "name": "Core Ultra 9 285K",
+   "index": 108
+  },
+  {
+   "name": "Core i7-14700K",
+   "index": 108
+  },
+  {
+   "name": "Core i7-13700K",
+   "index": 104
+  },
+  {
+   "name": "Core Ultra 7 265K",
+   "index": 102
+  },
+  {
+   "name": "Core i5-14600K",
+   "index": 100
+  },
+  {
+   "name": "Core i5-13600K",
+   "index": 97
+  },
+  {
+   "name": "Core i9-12900K",
+   "index": 95
+  },
+  {
+   "name": "Core Ultra 5 245K",
+   "index": 92
+  },
+  {
+   "name": "Core i7-12700K",
+   "index": 90
+  },
+  {
+   "name": "Core i5-12600K",
+   "index": 86
+  },
+  {
+   "name": "Core i5-13400F",
+   "index": 80
+  },
+  {
+   "name": "Core i5-12400F",
+   "index": 75
+  },
+  {
+   "name": "Core i7-11700K",
+   "index": 72
+  },
+  {
+   "name": "Core i9-10900K",
+   "index": 70
+  },
+  {
+   "name": "Core i7-10700K",
+   "index": 66
+  },
+  {
+   "name": "Core i5-11400F",
+   "index": 62
+  },
+  {
+   "name": "Core i7-9700K",
+   "index": 60
+  },
+  {
+   "name": "Core i5-10400F",
+   "index": 57
+  },
+  {
+   "name": "Core i5-9600K",
+   "index": 52
+  },
+  {
+   "name": "Core i7-8700K",
+   "index": 52
+  },
+  {
+   "name": "Core i9-14900KF",
+   "index": 112
+  },
+  {
+   "name": "Core i9-13900KF",
+   "index": 110
+  },
+  {
+   "name": "Core i7-14700KF",
+   "index": 108
+  },
+  {
+   "name": "Core i7-14700F",
+   "index": 104
+  },
+  {
+   "name": "Core i7-13700KF",
+   "index": 104
+  },
+  {
+   "name": "Core i5-14600KF",
+   "index": 100
+  },
+  {
+   "name": "Core i7-13700F",
+   "index": 98
+  },
+  {
+   "name": "Core i5-13600KF",
+   "index": 97
+  },
+  {
+   "name": "Core i5-14600",
+   "index": 92
+  },
+  {
+   "name": "Core Ultra 5 245KF",
+   "index": 92
+  },
+  {
+   "name": "Core i5-14400F",
+   "index": 82
+  },
+  {
+   "name": "Core i9-11900K",
+   "index": 75
+  },
+  {
+   "name": "Core i9-11900KF",
+   "index": 75
+  },
+  {
+   "name": "Core i3-12100F",
+   "index": 65
+  },
+  {
+   "name": "Core i9-9900K",
+   "index": 64
+  },
+  {
+   "name": "Core i5-10600K",
+   "index": 58
+  },
+  {
+   "name": "Core i7-8700",
+   "index": 50
+  },
+  {
+   "name": "Core i5-11400T",
+   "index": 50
+  },
+  {
+   "name": "Core i5-9400F",
+   "index": 48
+  },
+  {
+   "name": "Core i5-4590",
+   "index": 30
+  },
+  {
+   "name": "Core i5-4460",
+   "index": 28
+  },
+  {
+   "name": "Celeron N4020",
+   "index": 6
+  },
+  {
+   "name": "Core Ultra 9 275HX",
+   "index": 100
+  },
+  {
+   "name": "Core Ultra 7 255HX",
+   "index": 96
+  },
+  {
+   "name": "Core i7-14700HX",
+   "index": 92
+  },
+  {
+   "name": "Core i7-13850HX",
+   "index": 90
+  },
+  {
+   "name": "Core i7-13645HX",
+   "index": 85
+  },
+  {
+   "name": "Core i7-13620H",
+   "index": 72
+  },
+  {
+   "name": "Core i5-12500H",
+   "index": 68
+  },
+  {
+   "name": "Core i5-12450H",
+   "index": 62
+  },
+  {
+   "name": "Ryzen 5 5500X3D",
+   "index": 84
+  },
+  {
+   "name": "Ryzen 5 5600G",
+   "index": 64
+  },
+  {
+   "name": "Ryzen 9 5900HS",
+   "index": 66
+  },
+  {
+   "name": "Core i7-12650H",
+   "index": 69
+  },
+  {
+   "name": "Core i7-10700F",
+   "index": 62
+  },
+  {
+   "name": "Core i7-7700K",
+   "index": 44
+  },
+  {
+   "name": "Xeon Platinum 8268",
+   "index": 45
+  },
+  {
+   "name": "Ryzen 9 9900X3D",
+   "index": 128
+  },
+  {
+   "name": "Ryzen 9 7900X3D",
+   "index": 115
+  },
+  {
+   "name": "Ryzen 7 8700G",
+   "index": 86
+  },
+  {
+   "name": "Ryzen 5 3600X",
+   "index": 60
+  },
+  {
+   "name": "Core i9-14900KS",
+   "index": 114
+  },
+  {
+   "name": "Core i7-14700",
+   "index": 104
+  },
+  {
+   "name": "Core i5-13600",
+   "index": 92
+  },
+  {
+   "name": "Core i7-12700KF",
+   "index": 90
+  },
+  {
+   "name": "Core i7-12700",
+   "index": 87
+  },
+  {
+   "name": "Core i7-12700F",
+   "index": 87
+  },
+  {
+   "name": "Core i5-12600KF",
+   "index": 86
+  },
+  {
+   "name": "Core Ultra 5 225F",
+   "index": 84
+  },
+  {
+   "name": "Core i5-12400",
+   "index": 75
+  },
+  {
+   "name": "Core i5-11600K",
+   "index": 67
+  },
+  {
+   "name": "Core i7-10700KF",
+   "index": 66
+  },
+  {
+   "name": "Core i5-11400",
+   "index": 62
+  },
+  {
+   "name": "Core i5-8600K",
+   "index": 49
+  },
+  {
+   "name": "Core i3-9100F",
+   "index": 38
+  },
+  {
+   "name": "Core i7-4790K",
+   "index": 36
+  },
+  {
+   "name": "Ryzen 9 7940HX",
+   "index": 96
+  },
+  {
+   "name": "Ryzen AI 7 350",
+   "index": 78
+  },
+  {
+   "name": "Ryzen 7 5800H",
+   "index": 65
+  },
+  {
+   "name": "Ryzen 5 7535HS",
+   "index": 63
+  },
+  {
+   "name": "Ryzen 7 7445HS",
+   "index": 62
+  },
+  {
+   "name": "Ryzen 7 5800HS",
+   "index": 62
+  },
+  {
+   "name": "Ryzen 5 5600H",
+   "index": 60
+  },
+  {
+   "name": "Core i9-13900HX",
+   "index": 95
+  },
+  {
+   "name": "Core i7-13650HX",
+   "index": 85
+  },
+  {
+   "name": "Core i7-12700H",
+   "index": 70
+  },
+  {
+   "name": "Core Ultra 7 155H",
+   "index": 68
+  },
+  {
+   "name": "Core i9-11900H",
+   "index": 62
+  },
+  {
+   "name": "Core i5-11300H",
+   "index": 50
+  },
+  {
+   "name": "Core i7-9750H",
+   "index": 46
+  },
+  {
+   "name": "Core i7-4720HQ",
+   "index": 26
+  },
+  {
+   "name": "Xeon E5-2697 v3",
+   "index": 32
+  },
+  {
+   "name": "Xeon E5-2680 v4",
+   "index": 32
+  }
+ ]
+}

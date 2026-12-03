@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can I Run VI? — The Bouncer</title>
+  <meta name="description" content="Post your PC specs. The bouncer checks them against live PortWatch Lab test data for the GTA VI PC builds and tells you if you're getting in.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d0a12">
+  <meta property="og:title" content="Can I Run VI? — The Bouncer">
+  <meta property="og:description" content="Post your specs. The bouncer will tell you if you can run GTA VI.">
+  <meta property="og:image" content="/img/bouncer-in.jpg">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230d0a12'/><text x='32' y='45' font-family='Impact,sans-serif' font-size='34' text-anchor='middle' fill='%23ff3d8b'>VI</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Neonderthaw&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="marquee">
+    <p class="sign-script" aria-hidden="true">the bouncer</p>
+    <h1 class="sign"><span class="flick">Can</span> I Run <span class="vi">VI</span>?</h1>
+    <p class="tagline">Post your specs. He checks them against live test data from the community PC builds. <b>No frame gen. No fake IDs.</b></p>
+  </header>
+
+  <main class="club">
+    <!-- Left: the clipboard -->
+    <section class="clipboard" aria-labelledby="list-title">
+      <div class="clip" aria-hidden="true"></div>
+      <h2 id="list-title" class="list-title">Guest list <span>— post your specs</span></h2>
+
+      <form id="specs" autocomplete="off" novalidate>
+        <p class="step"><b>1</b> Type them like a Reddit comment <small>he'll fill in the boxes below for you</small></p>
+        <label class="paste">
+          <span class="sr">Your specs, in your own words</span>
+          <textarea id="free" rows="2" placeholder="e.g. RTX 3070 8gb, Ryzen 7 5700x3d, 16gb ddr4"></textarea>
+        </label>
+
+        <p class="or" aria-hidden="true"><span>or</span></p>
+
+        <p class="step"><b>2</b> Pick them yourself</p>
+        <div class="fields">
+          <label class="f f-wide">
+            <span>Graphics card</span>
+            <input id="gpu" list="gpu-list" placeholder="Start typing… RTX 4070" spellcheck="false">
+            <datalist id="gpu-list"></datalist>
+          </label>
+          <label class="f">
+            <span>VRAM (GB)</span>
+            <input id="vram" type="number" min="1" max="96" inputmode="numeric">
+          </label>
+          <label class="f f-wide">
+            <span>Processor</span>
+            <input id="cpu" list="cpu-list" placeholder="Ryzen 7 7700X" spellcheck="false">
+            <datalist id="cpu-list"></datalist>
+          </label>
+          <label class="f">
+            <span>RAM (GB)</span>
+            <select id="ram">
+              <option>8</option><option selected>16</option><option>24</option><option>32</option><option>48</option><option>64</option><option>96</option><option>128</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="fields settings">
+          <fieldset class="seg f-full" id="res">
+            <legend>Playing at</legend>
+          </fieldset>
+          <fieldset class="seg" id="os">
+            <legend>System</legend>
+            <label><input type="radio" name="os" value="Windows" checked><span>Windows</span></label>
+            <label><input type="radio" name="os" value="Linux"><span>Linux</span></label>
+          </fieldset>
+          <fieldset class="seg" id="rt-set">
+            <legend>Ray tracing</legend>
+            <label><input type="radio" name="rt" value="off" checked><span>Off</span></label>
+            <label><input type="radio" name="rt" value="on"><span>On</span></label>
+          </fieldset>
+        </div>
+        <button class="btn-post" type="submit">Show the bouncer</button>
+        <p class="hint" id="hint" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Right: the door -->
+    <section class="door" aria-live="polite" aria-labelledby="verdict-title">
+      <div class="spot" aria-hidden="true"></div>
+      <figure class="photo" id="photo" data-tier="idle">
+        <img id="bouncer" src="/img/bouncer-no.jpg" alt="The bouncer, arms folded, blocking the door" width="388" height="518">
+        <div class="stamp" id="stamp" aria-hidden="true"></div>
+      </figure>
+      <div class="bubble" id="bubble">
+        <h2 id="verdict-title" class="sr">Verdict</h2>
+        <p id="line">Specs. Now.</p>
+      </div>
+
+      <div class="wristband" id="band" hidden>
+        <div class="band-row">
+          <div>
+            <span class="k">Best build for you</span>
+            <a class="v" id="band-build" target="_blank" rel="noopener"></a>
+          </div>
+          <div class="fps">
+            <span class="k">Est. avg fps</span>
+            <span class="v mono" id="band-fps"></span>
+          </div>
+        </div>
+        <div class="meter" aria-hidden="true">
+          <div class="meter-fill" id="meter"></div>
+          <i style="left:33.33%"><b>20</b></i><i style="left:50%"><b>30</b></i>
+        </div>
+        <ul class="facts" id="band-facts"></ul>
+        <button class="btn-share" id="share" type="button">Copy link to this verdict</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="lineup" aria-labelledby="lineup-title">
+    <div class="lineup-head">
+      <h2 id="lineup-title">Tonight's line-up</h2>
+      <p id="lineup-sub">Every playable community build, with the frame rate your PC should get on it.</p>
+    </div>
+    <ol id="builds" class="builds"></ol>
+  </section>
+
+  <footer class="credits">
+    <div>
+      <h3>House rules</h3>
+      <p>Each build's average fps comes from <a href="https://portwatch-vi.xyz/lab/#builds" target="_blank" rel="noopener">PortWatch Lab</a> testers on a reference <b>RTX 4070 + Ryzen 7 7700X</b>, rendering at 1440p and upscaling to 4K with no frame generation. Your number scales from that with the Lab's own model: <span class="mono">fps × (GPU÷4070)<sup>0.85</sup> × (CPU÷7700X)<sup>0.35</sup></span>. 1440p and 1080p output are our rough extension. The bouncer opens the door at <b>30 fps</b>, lets you squeeze in at <b>20</b>, and checks your VRAM and RAM against what each build was measured using.</p>
+      <p>Fan project, not affiliated with Rockstar Games or PortWatch.</p>
+      <p class="mono small" id="data-stamp">Loading guest data…</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
