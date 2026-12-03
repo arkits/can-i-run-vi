@@ -28,18 +28,23 @@ npm run deploy       # Cloudflare Workers
 `src/worker.js` serves `public/` and proxies PortWatch's `community.json` (5 min cache,
 bundled snapshot as fallback). `public/judge.js` holds the spec parser and verdict logic.
 
+To deploy your own copy, change the custom domain under `routes` in `wrangler.jsonc`. Telemetry
+only runs on `viport.kindaworks.net`, so a fork sends nothing to this project's Sentry or PostHog.
+To use your own, set `SENTRY_DSN`, `POSTHOG_KEY` and the hostname check in `web/telemetry.js`,
+and `SENTRY_ENVELOPE` in `src/worker.js`.
+
 ## Error tracking and analytics
 
-Same setup as Road Rash (`~/Dev/rr/native-port/docs/WEB_TELEMETRY.md`). `web/telemetry.js` is
-bundled by `npm run build` (wrangler runs it before `dev`/`deploy`) into `public/telemetry.js`,
-loaded deferred, and only initializes on `viport.kindaworks.net`.
+`web/telemetry.js` is bundled by `npm run build` (wrangler runs it before `dev`/`deploy`) into
+`public/telemetry.js`, loaded deferred, and only initializes on `viport.kindaworks.net`.
 
-- **Sentry** `archit-khode/can-i-run-vi`, browser SDK 11.9.0, through the same-origin tunnel
-  `POST /t/e` in `src/worker.js`: fixed to this project's envelope endpoint, forwards only the
-  body and content type, 1 MB cap, 60/min per client IP (`TUNNEL_LIMIT`). No breadcrumbs or PII.
-- **PostHog** (US, via the `nazar.archit.xyz` managed proxy), slim SDK 1.438.21. Off until
-  `POSTHOG_KEY` in `web/telemetry.js` is set. No autocapture, replay, surveys, flags or person
-  profiles; pseudonymous localStorage ID; query strings stripped from URLs.
+- **Sentry** browser SDK 11.9.0, sent through the same-origin tunnel `POST /t/e` in
+  `src/worker.js`. The tunnel only forwards to this project's envelope endpoint, passes on just
+  the body and content type, caps requests at 1 MB and allows 60 a minute per client IP
+  (`TUNNEL_LIMIT`). No breadcrumbs or PII.
+- **PostHog** slim SDK 1.438.21 (US region, through a managed reverse proxy). Currently off: it
+  stays off while `POSTHOG_KEY` is empty. No autocapture, replay, surveys, feature flags or
+  person profiles; a pseudonymous localStorage ID; query strings stripped from URLs.
 
 | Event | Properties |
 | --- | --- |
@@ -52,4 +57,14 @@ loaded deferred, and only initializes on `viport.kindaworks.net`.
 
 Only names matched from `hardware.json` are sent; the free-text spec box never is.
 
-Fan project, not affiliated with Rockstar Games or PortWatch.
+## Credits
+
+- Performance data: [PortWatch Lab](https://portwatch-vi.xyz/lab/), fetched live and bundled
+  as a fallback snapshot in `public/data/`.
+- Fonts: [Barlow, Barlow Condensed](https://fonts.google.com/specimen/Barlow) and
+  [Permanent Marker](https://fonts.google.com/specimen/Permanent+Marker), self-hosted under the
+  SIL Open Font License.
+- The bouncer photos are a well-known internet meme; rights belong to their owners.
+
+Fan project, not affiliated with Rockstar Games, Take-Two Interactive or PortWatch. Grand Theft
+Auto is a trademark of Take-Two Interactive.
