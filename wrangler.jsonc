@@ -3,6 +3,11 @@
   "name": "can-i-run-vi",
   "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "viport.kindaworks.net", "custom_domain": true }
+  ],
   // Bundles web/telemetry.js (Sentry + PostHog) into public/telemetry.js.
   "build": { "command": "npm run build" },
   "assets": {

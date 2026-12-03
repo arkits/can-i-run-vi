@@ -5,7 +5,7 @@
 Post your PC specs and the bouncer tells you if you can run GTA VI, judged against live
 [PortWatch Lab](https://portwatch-vi.xyz/lab/#builds) test data for the community PC builds.
 
-Live: https://can-i-run-vi.arkits.workers.dev
+Live: https://viport.kindaworks.net
 
 ## How it works
 
@@ -32,7 +32,7 @@ bundled snapshot as fallback). `public/judge.js` holds the spec parser and verdi
 
 Same setup as Road Rash (`~/Dev/rr/native-port/docs/WEB_TELEMETRY.md`). `web/telemetry.js` is
 bundled by `npm run build` (wrangler runs it before `dev`/`deploy`) into `public/telemetry.js`,
-loaded deferred, and only initializes on `can-i-run-vi.arkits.workers.dev`.
+loaded deferred, and only initializes on `viport.kindaworks.net`.
 
 - **Sentry** `archit-khode/can-i-run-vi`, browser SDK 11.9.0, through the same-origin tunnel
   `POST /t/e` in `src/worker.js`: fixed to this project's envelope endpoint, forwards only the

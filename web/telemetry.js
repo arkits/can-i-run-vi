@@ -10,7 +10,7 @@ import 'posthog-js/dist/exception-autocapture';
 const SENTRY_DSN = 'https://cbaee706aab8b201658075f16fe49062@o425745.ingest.us.sentry.io/4512536381161472';
 const POSTHOG_KEY = ''; // phc_… key of the "Can I Run VI" PostHog project; empty leaves PostHog off.
 
-const enabled = location.hostname === 'can-i-run-vi.arkits.workers.dev';
+const enabled = location.hostname === 'viport.kindaworks.net';
 const release = typeof CIRVI_RELEASE === 'string' ? CIRVI_RELEASE : 'development';
 const safe = (fn) => { try { return fn(); } catch (err) { console.warn('Tracking unavailable:', err); } };
 const cleanUrl = (value) => { try { const u = new URL(value); return u.origin + u.pathname; } catch { return undefined; } };

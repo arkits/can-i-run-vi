@@ -5,7 +5,7 @@ import worker from '../src/worker.js';
 const realFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = realFetch; });
 
-const post = (body, headers = {}) => new Request('https://can-i-run-vi.arkits.workers.dev/t/e', {
+const post = (body, headers = {}) => new Request('https://viport.kindaworks.net/t/e', {
   method: 'POST', body, headers: { 'content-type': 'text/plain;charset=UTF-8', ...headers },
 });
 
