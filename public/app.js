@@ -13,6 +13,10 @@ const repoUrl = (repo) => (/^[a-z0-9-]+(\.[a-z0-9-]+)+\//i.test(repo) ? `https:/
 
 let hw, community, judged = false, jokes = [], lastParsed = "";
 
+// web/telemetry.js (deferred) may be missing, blocked or still loading; never let it break the page.
+const track = (name, props) => { try { window.telemetry?.track(name, props); } catch {} };
+const report = (err, phase) => { try { window.telemetry?.error(err, phase); } catch {} };
+
 // ---------- Lines ----------
 const LINES = {
   idle: ['Specs. Now.', 'Line starts behind the velvet rope. Specs first.', 'No specs, no entry.'],
@@ -64,6 +68,7 @@ async function load() {
     }).catch(() => fetch('/data/community.json').then((r) => r.json()).then((j) => Object.assign(j, { _src: 'snapshot' }))),
   ]);
   hw = h; community = c;
+  track('data_loaded', { source: c._src });
   $('#gpu-list').innerHTML = hw.gpus.map((g) => `<option value="${esc(g.name)}">${esc(g.vendor)} · ${g.vram} GB</option>`).join('');
   $('#cpu-list').innerHTML = hw.cpus.map((x) => `<option value="${esc(x.name)}"></option>`).join('');
   el.res.insertAdjacentHTML('beforeend', Object.entries(RESOLUTIONS).map(([k, r]) =>
@@ -86,7 +91,7 @@ function fromUrl() {
     const input = v && el.form.querySelector(`input[name="${name}"][value="${CSS.escape(v)}"]`);
     if (input) input.checked = true;
   }
-  run();
+  run('link');
 }
 
 function setSelect(sel, value) {
@@ -117,7 +122,7 @@ function readRig() {
   };
 }
 
-function run() {
+function run(via) {
   const rig = readRig();
   el.gpu.classList.toggle('unknown', Boolean(el.gpu.value.trim()) && !rig.gpu);
   el.cpu.classList.toggle('unknown', Boolean(el.cpu.value.trim()) && !rig.cpu);
@@ -136,6 +141,12 @@ function run() {
   show(tier, line, result, rig);
   renderLineup(result, rig);
   judged = true;
+  if (via) {
+    track('verdict', {
+      via, tier, gpu: rig.gpu.name, cpu: rig.cpu?.name, cpu_guessed: rig.cpuGuessed, vram: rig.vram, ram: rig.ram,
+      res: rig.res, os: rig.os, rt: rig.rt, best_build: result.best?.id, fps: result.best ? Math.round(result.best.fps * 10) / 10 : undefined,
+    });
+  }
 }
 
 // ---------- Rendering ----------
@@ -233,13 +244,14 @@ el.form.addEventListener('submit', (e) => {
     if (p.ram) { setSelect(el.ram, p.ram); filled.push(el.ram); }
     for (const f of filled) { f.classList.remove('filled'); void f.offsetWidth; f.classList.add('filled'); }
     const os = el.form.querySelector(`input[name="os"][value="${p.os}"]`); if (os) os.checked = true;
+    for (const kind of p.jokes) track('joke', { kind });
     if (!p.gpu && p.jokes.length) {
       show('out', jokeLine('out'), null, readRig());
       el.hint.textContent = '';
       return;
     }
   } else if (!text) jokes = [];
-  run();
+  run(text ? 'text' : 'form');
   syncUrl();
   if (window.matchMedia('(max-width: 880px)').matches) $('.door').scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
@@ -268,11 +280,13 @@ function syncUrl() {
 
 el.share.addEventListener('click', async () => {
   syncUrl();
+  track('share_copied');
   try { await navigator.clipboard.writeText(location.href); el.share.textContent = 'Copied. Go flex (or cope).'; }
   catch { el.share.textContent = location.href; }
 });
 
 load().catch((err) => {
   console.error(err);
+  report(err, 'load');
   el.line.textContent = 'Guest list didn\'t load. Refresh and try again.';
 });

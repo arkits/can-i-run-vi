@@ -3,12 +3,18 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build": "node scripts/build-telemetry.mjs",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "update-data": "node scripts/update-data.mjs",
     "test": "node --test test/"
   },
   "devDependencies": {
+    "esbuild": "0.28.2",
     "wrangler": "^4.0.0"
+  },
+  "dependencies": {
+    "@sentry/browser": "11.9.0",
+    "posthog-js": "1.438.21"
   }
 }
