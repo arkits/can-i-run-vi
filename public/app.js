@@ -154,7 +154,7 @@ const STAMP = { in: 'Admitted', squeeze: 'On probation', out: 'Denied' };
 
 function show(tier, line, result, rig) {
   const wasTier = el.photo.dataset.tier;
-  const src = tier === 'out' ? '/img/bouncer-no.jpg' : '/img/bouncer-in.jpg';
+  const src = tier === 'out' ? '/img/bouncer-no.jpg?v=2' : '/img/bouncer-in.jpg?v=2';
   if (!el.img.src.endsWith(src)) {
     el.img.src = src;
     el.img.alt = tier === 'out' ? 'The bouncer, arms folded, blocking the door' : 'The bouncer holding the door open for you';
