@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://can-i-run-vi.arkits.workers.dev/sitemap.xml
