@@ -14,6 +14,18 @@ const enabled = location.hostname === 'viport.kindaworks.net';
 const release = typeof CIRVI_RELEASE === 'string' ? CIRVI_RELEASE : 'development';
 const safe = (fn) => { try { return fn(); } catch (err) { console.warn('Tracking unavailable:', err); } };
 const cleanUrl = (value) => { try { const u = new URL(value); return u.origin + u.pathname; } catch { return undefined; } };
+// Browser extensions (crypto wallets especially) inject scripts that reject promises on our page.
+// Those carry non-Error objects, so Sentry's frame-based filters can't see them; check the payload.
+const EXTENSION_RE = /(chrome|moz|safari(-web)?)-extension:\/\/|provider is disconnected/i;
+const fromExtension = (event, hint) => {
+  const orig = hint?.originalException;
+  const text = [orig?.stack, orig?.message, JSON.stringify(event.extra?.__serialized__ || '')];
+  for (const ex of event.exception?.values || []) {
+    text.push(ex.value);
+    for (const frame of ex.stacktrace?.frames || []) text.push(frame.filename);
+  }
+  return text.some((t) => typeof t === 'string' && EXTENSION_RE.test(t));
+};
 const posthogOn = enabled && Boolean(POSTHOG_KEY);
 
 if (enabled) {
@@ -24,7 +36,8 @@ if (enabled) {
     tunnel: '/t/e',
     // No console, network or click breadcrumbs.
     integrations: (defaults) => defaults.filter((i) => i.name !== 'Breadcrumbs'),
-    beforeSend(event) {
+    beforeSend(event, hint) {
+      if (fromExtension(event, hint)) return null;
       delete event.user;
       if (event.request) {
         event.request.url = cleanUrl(event.request.url);

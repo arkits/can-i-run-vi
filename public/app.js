@@ -58,14 +58,28 @@ function jokeLine(tier) {
 }
 
 // ---------- Setup ----------
+// One retry covers a dropped connection or flaky mobile network ("Failed to fetch").
+async function getJson(url, tries = 2) {
+  for (let i = 1; ; i++) {
+    try {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(`${url} returned ${r.status}`);
+      return await r.json();
+    } catch (err) {
+      if (i >= tries) throw err;
+      await new Promise((ok) => setTimeout(ok, 800));
+    }
+  }
+}
+
 async function load() {
   const [h, c] = await Promise.all([
-    fetch('/data/hardware.json').then((r) => r.json()),
+    getJson('/data/hardware.json'),
     fetch('/api/community').then((r) => {
       if (!r.ok) throw new Error();
       r._src = r.headers.get('x-data-source') || 'live';
       return r.json().then((j) => Object.assign(j, { _src: r._src }));
-    }).catch(() => fetch('/data/community.json').then((r) => r.json()).then((j) => Object.assign(j, { _src: 'snapshot' }))),
+    }).catch(() => getJson('/data/community.json').then((j) => Object.assign(j, { _src: 'snapshot' }))),
   ]);
   hw = h; community = c;
   track('data_loaded', { source: c._src });
